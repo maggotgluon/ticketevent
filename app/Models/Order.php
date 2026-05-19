@@ -2,28 +2,27 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
-        'event_id',
-        'customer_name',
-        'customer_email',
-        'quantity',
-        'ticket_token',
-        'line_user_id',
-        'status',
-        'payment_method',
-        'payment_proof_path',
-        'is_checked_in',
+        'event_id', 'customer_name', 'customer_email', 'line_user_id', 
+        'status', 'payment_method', 'payment_proof_path', 'is_checked_in',
+        'coupon_id', 'discount_amount', 'total_amount', 'user_id', 'token'
     ];
 
-    public function event()
+    protected static function boot()
     {
-        return $this->belongsTo(Event::class);
+        parent::boot();
+        static::creating(function ($order) {
+            $order->token = \Illuminate\Support\Str::random(32);
+        });
     }
+
+    public function event() { return $this->belongsTo(Event::class); }
+    public function items() { return $this->hasMany(OrderItem::class); }
+    public function tickets() { return $this->hasMany(Ticket::class); }
+    public function coupon() { return $this->belongsTo(Coupon::class); }
+    public function user() { return $this->belongsTo(User::class); }
 }

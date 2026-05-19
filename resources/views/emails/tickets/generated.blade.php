@@ -3,16 +3,18 @@
 
 Your order for **{{ $order->event->title }}** has been approved.
 
-Here is your ticket QR code. Please present this at the entrance.
+You have received **{{ $order->tickets->count() }}** tickets. You can view and print your tickets using the link below:
 
-<div style="text-align: center;">
-    <img src="data:image/png;base64,{{ $qrCode }}" alt="Ticket QR Code">
-    <p>Token: {{ $order->ticket_token }}</p>
-</div>
+<x-mail::button :url="route('order.show_customer', ['token' => $order->token])">
+View My Tickets
+</x-mail::button>
 
-**Details:**
-- **Quantity:** {{ $order->quantity }}
-- **Event Date:** {{ $order->event->created_at->format('d M Y') }}
+*Note: In production, this link would lead to a secure client profile page.*
+
+**Order Summary:**
+@foreach($order->items as $item)
+- {{ $item->tier->name }} x {{ $item->quantity }}
+@endforeach
 
 Thanks,<br>
 {{ config('app.name') }}

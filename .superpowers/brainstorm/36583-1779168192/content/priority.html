@@ -1,0 +1,33 @@
+<h2>Next Steps for TicketFlow</h2>
+<p class="subtitle">Based on the current codebase, here are the areas that need attention. Which should we prioritize?</p>
+
+<div class="options" data-multiselect>
+  <div class="option" data-choice="tests" onclick="toggleSelect(this)">
+    <div class="letter">1</div>
+    <div class="content">
+      <h3>Fix Tests & Admin Security</h3>
+      <p>Address 419 CSRF errors and secure admin routes with middleware.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="ticket-view" onclick="toggleSelect(this)">
+    <div class="letter">2</div>
+    <div class="content">
+      <h3>Customer-Facing Ticket View</h3>
+      <p>Create a clean, shareable view for tickets (no admin sidebar) accessible via unique token.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="line-flex" onclick="toggleSelect(this)">
+    <div class="letter">3</div>
+    <div class="content">
+      <h3>LINE Flex Messages</h3>
+      <p>Upgrade LINE delivery from a simple image to a rich Flex Message with multiple tickets.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="line-liff" onclick="toggleSelect(this)">
+    <div class="letter">4</div>
+    <div class="content">
+      <h3>LINE LIFF Integration</h3>
+      <p>Ensure the frontend detects LIFF context correctly for seamless login.</p>
+    </div>
+  </div>
+</div>

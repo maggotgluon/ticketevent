@@ -2,22 +2,30 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Event extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
-        'title',
-        'description',
-        'price',
-        'total_tickets',
+        'title', 'description', 'price', 'total_tickets', 
+        'location_name', 'google_maps_url', 'event_date', 'slug', 'primary_color'
     ];
 
-    public function orders()
+    protected $casts = [
+        'event_date' => 'datetime',
+    ];
+
+    protected static function boot()
     {
-        return $this->hasMany(Order::class);
+        parent::boot();
+        static::creating(function ($event) {
+            $event->slug = Str::slug($event->title);
+        });
     }
+
+    public function tiers() { return $this->hasMany(TicketTier::class); }
+    public function images() { return $this->hasMany(EventImage::class); }
+    public function primaryImage() { return $this->hasOne(EventImage::class)->where('is_primary', true); }
+    public function orders() { return $this->hasMany(Order::class); }
 }

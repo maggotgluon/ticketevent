@@ -1,0 +1,41 @@
+<h2>LINE LIFF Integration Strategy</h2>
+<p class="subtitle">How should the app handle the distinction between standard web and LINE LIFF environments?</p>
+
+<div class="options">
+  <div class="option" data-choice="auto-detect" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Automatic Detection (Current Plan)</h3>
+      <p>Single entry point (`/`). JS detects LIFF context, logs in automatically, and hides/shows fields accordingly. Most seamless but can be tricky with SSR/Flash of unstyled content.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="dedicated-routes" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Dedicated LIFF Entry</h3>
+      <p>Separate path (e.g., `/liff/events`). Guaranteed LIFF context on these routes. Easier to manage separate logic/views but requires maintaining two entry URLs.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Rich Ticket Delivery (Flex Messages)</h3>
+  <div class="mockup">
+    <div class="mockup-header">LINE Flex Message Preview</div>
+    <div class="mockup-body" style="background:#06c755; padding: 20px; display: flex; justify-content: center;">
+      <div style="background:white; border-radius: 12px; width: 280px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <div style="background:#2563eb; padding: 12px; color: white;">
+          <p style="font-size: 10px; font-weight: 800; margin: 0; opacity: 0.8;">TICKETFLOW</p>
+          <h4 style="margin: 4px 0 0; font-size: 14px;">Tech Conference 2026</h4>
+        </div>
+        <div style="padding: 16px;">
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #eee; padding-bottom: 8px; margin-bottom: 8px;">
+             <span style="font-size: 10px; color: #999;">Qty</span>
+             <span style="font-size: 10px; font-weight: 800;">2 Tickets</span>
+          </div>
+          <button style="width: 100%; background: #000; color: white; border: none; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;">View All Tickets</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

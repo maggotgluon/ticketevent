@@ -1,0 +1,1 @@
+{"type":"click","text":"A\n    \n      Automatic Detection (Current Plan)\n      Single entry point (`/`). JS detects LIFF context, logs in automatically, and hides/shows fields accordingly. Most seamless but can be tricky with SSR/Flash of unstyled content.","choice":"auto-detect","id":null,"timestamp":1779168376731}

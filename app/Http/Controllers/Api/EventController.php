@@ -10,7 +10,7 @@ class EventController extends Controller
 {
     public function index()
     {
-        return response()->json(Event::all());
+        return response()->json(Event::with('tiers')->latest()->get());
     }
 
     public function show(Event $event)
